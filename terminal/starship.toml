@@ -1,4 +1,4 @@
-# Starship prompt in nightshade colors. .zshrc points STARSHIP_CONFIG here.
+# Starship prompt in the Between Stars colors. .zshrc points STARSHIP_CONFIG here.
 # Line 1: repo/dir › git › kube context ............ duration (if >2s)
 # Line 2: ❯   (green when the last command succeeded, red when it failed)
 
@@ -21,7 +21,7 @@ $cmd_duration
 $character"""
 
 [palettes.theme]
-# nightshade: purple-black with the green prompt. Change these to recolor the blocks.
+# Between Stars: purple-black with the green prompt. Change these to recolor the blocks.
 block1 = "#5cf28e"   # folder
 text1  = "#120b1d"
 block2 = "#1e5c37"   # git

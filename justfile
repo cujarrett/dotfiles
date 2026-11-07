@@ -8,6 +8,7 @@ update-all:
     just update-zprofile
     just update-zshrc
     just update-gitconfig
+    just update-vscode
 
 # Copy .aliases
 update-aliases:
@@ -34,3 +35,8 @@ update-gitconfig:
     sed 's|excludesfile = /Users/matt-jarrett/.gitignore_global|excludesfile = ~/.gitignore_global|' ~/.gitconfig > .gitconfig
     cp ~/.gitignore_global .gitignore_global
     @echo "✓ .gitconfig updated"
+
+# Copy VS Code keybindings and the task that Cmd+H runs
+update-vscode:
+    cp ~/Library/Application\ Support/Code/User/keybindings.json ~/Library/Application\ Support/Code/User/tasks.json vscode/
+    @echo "✓ vscode updated"

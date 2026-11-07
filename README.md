@@ -41,6 +41,23 @@ echo "config-file = $HOME/Developer/dotfiles/terminal/ghostty.conf" > ~/.config/
 
 3. Open Ghostty.
 
+For VS Code in the same colors, install the [Between Stars](https://github.com/cujarrett/between-stars) theme.
+
+## VS Code setup
+
+`vscode/` holds user keybindings and tasks. Cmd+H runs a task that hides VS Code. The Claude panel otherwise swallows Cmd+H. Old files are kept as `.bak`.
+
+```bash
+cd ~/Developer/dotfiles
+D=~/Library/Application\ Support/Code/User
+for f in keybindings.json tasks.json; do
+  [ -f "$D/$f" ] && mv "$D/$f" "$D/$f.bak"
+  cp vscode/$f "$D/$f"
+done
+```
+
+The first Cmd+H asks to let VS Code control System Events. Allow it.
+
 The prompt shows your git branch and kube cluster. This repo is public, so keep work cluster names out of `terminal/starship.toml`.
 
 ## Updating dotfiles
@@ -56,6 +73,7 @@ just update-zshrc
 just update-vimrc
 just update-zprofile
 just update-gitconfig
+just update-vscode
 ```
 
 These commands copy files locally but don't commit them - review the changes and commit manually when ready.
