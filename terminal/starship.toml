@@ -23,10 +23,10 @@ $character"""
 [palettes.theme]
 # Between Stars: purple-black with the green prompt. Change these to recolor the blocks.
 block1 = "#5cf28e"   # folder
-text1  = "#120b1d"
+text1  = "#13111f"
 block2 = "#1e5c37"   # git
 text2  = "#b6ffcf"
-block3 = "#2a1440"   # kube context
+block3 = "#2a2245"   # kube context
 text3  = "#8be9fd"
 dim3   = "#a58bd6"   # namespace
 green  = "#50fa7b"
