@@ -52,7 +52,7 @@ When there is a decision to make: state the situation in a sentence or two with 
 - **When a task is finished, end with the commit commands in two code blocks.** Output git commands only then or when the user asks, never every turn of an iterative session. The user runs several agents at once, and the file list shows exactly what this work touched.
   - Block 1: `cd <repo absolute path> && git add <files>`, so it pastes from anywhere.
   - Block 2: the full `git commit -m "<message>"` command with a suggested message, ready to paste.
-  - Run `python3 ~/.claude/scripts/token-spend.py` once per handoff and append its output to the Block 2 command. It adds cost, model and time trailers that an exporter reads.
+  - Run `python3 ~/.claude/scripts/token-value.py` once per handoff and append its output to the Block 2 command. It adds token value, model and time trailers that an exporter reads. Token value is the tokens at API list prices, not what the subscription bills.
   - List every file **explicitly**. Never `git add .`, `git add -A`, or a bare directory.
   - Group related files onto one `git add` line.
   - One `git add` + one commit per repository, each under its own heading when more than one repo changed.

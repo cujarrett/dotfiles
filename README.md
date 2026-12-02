@@ -62,12 +62,12 @@ The prompt shows your git branch and kube cluster. This repo is public, so keep 
 
 ## Claude Code setup
 
-`claude/` holds the global Claude Code instructions, settings and the token-spend script. The script adds `Token-Cost`, `Model` and `Time-Spent` trailers to each commit, and [github-exporter](https://github.com/cujarrett/github-exporter#token-spend) turns them into metrics. Old files are kept as `.bak`.
+`claude/` holds the global Claude Code instructions, settings and the token value script. The script adds `Token-Value`, `Model` and `Time-Spent` trailers to each commit, and [github-exporter](https://github.com/cujarrett/github-exporter#token-value) turns them into metrics. Token value is the tokens at API list prices, not what the subscription bills. Old files are kept as `.bak`.
 
 ```bash
 cd ~/Developer/dotfiles
 mkdir -p ~/.claude/scripts
-for f in CLAUDE.md settings.json scripts/token-spend.py; do
+for f in CLAUDE.md settings.json scripts/token-value.py; do
   [ -f ~/.claude/$f ] && mv ~/.claude/$f ~/.claude/$f.bak
   cp claude/$f ~/.claude/$f
 done

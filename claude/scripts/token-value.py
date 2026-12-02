@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Print git trailer flags for this session's spend since the last run, subagents included."""
+"""Print git trailer flags for this session's token value since the last run, subagents included.
+
+Token value is what the tokens would cost at API list prices. A subscription bills a flat fee instead.
+"""
 import json
 import os
 import sys
@@ -34,7 +37,7 @@ def cost(model, u):
 
 
 session = os.environ.get("CLAUDE_CODE_SESSION_ID") or sys.exit("CLAUDE_CODE_SESSION_ID is not set")
-marker = HOME / "token-spend" / session
+marker = HOME / "token-value" / session
 
 # The marker holds counted message ids, not a time.
 # Transcript lines land late and out of order across files, so a time cut-off misses or repeats replies.
@@ -73,4 +76,4 @@ spent = f"{minutes // 60}h{minutes % 60}m" if minutes >= 60 else f"{minutes}m"
 marker.parent.mkdir(exist_ok=True)
 marker.write_text("\n".join(counted | replies.keys()))
 # Single quotes keep the shell from reading $0 as a variable.
-print(f"--trailer 'Token-Cost: ${dollars:.2f}' --trailer 'Model: {model}' --trailer 'Time-Spent: {spent}'")
+print(f"--trailer 'Token-Value: ${dollars:.2f}' --trailer 'Model: {model}' --trailer 'Time-Spent: {spent}'")
