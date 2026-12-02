@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Print this session's token spend since the last run, subagents included."""
+"""Print git trailer flags for this session's spend since the last run, subagents included."""
 import json
 import os
 import sys
+from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 
 HOME = Path.home() / ".claude"
@@ -49,12 +51,26 @@ for main in (HOME / "projects").glob(f"*/{session}.jsonl"):
                 continue  # Claude Code may be mid-write on the last line
             msg = row.get("message")
             if isinstance(msg, dict) and msg.get("usage") and msg.get("id") not in counted:
-                replies[msg["id"]] = (msg.get("model", ""), msg["usage"])
+                replies[msg["id"]] = (msg.get("model", ""), msg["usage"], row["timestamp"])
 
-tokens = sum(u.get("input_tokens", 0) + u.get("output_tokens", 0) + u.get("cache_read_input_tokens", 0)
-             + u.get("cache_creation_input_tokens", 0) for _, u in replies.values())
-dollars = sum(cost(m, u) for m, u in replies.values())
+by_model = Counter()
+for model, u, _ in replies.values():
+    by_model[model] += cost(model, u)
+dollars = sum(by_model.values())
+
+# "claude-opus-5-5" reads as "Opus 5.5".
+top = by_model.most_common(1)[0][0] if by_model else "none"
+family, *version = top.removeprefix("claude-").split("-")
+model = f"{family.title()} {'.'.join(version)}".strip()
+
+# Wall clock from the first reply since the last handoff, so it includes the user's reading time.
+start = min((ts for _, _, ts in replies.values()), default=None)
+minutes = 0
+if start:
+    minutes = int((datetime.now(timezone.utc) - datetime.fromisoformat(start)).total_seconds() // 60)
+spent = f"{minutes // 60}h{minutes % 60}m" if minutes >= 60 else f"{minutes}m"
 
 marker.parent.mkdir(exist_ok=True)
 marker.write_text("\n".join(counted | replies.keys()))
-print(f"Spend: {tokens / 1e6:.1f}M tokens, ${dollars:.2f} at API prices")
+# Single quotes keep the shell from reading $0 as a variable.
+print(f"--trailer 'Token-Cost: ${dollars:.2f}' --trailer 'Model: {model}' --trailer 'Time-Spent: {spent}'")

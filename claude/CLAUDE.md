@@ -26,7 +26,7 @@ The user wants to improve how they prompt. When one of their messages shows one 
 - **After completing work, report in three sentences.** What changed, what surprised you, what's next. "What changed" names the file, function, rule or resource and what it now does, so a reader with no memory of the investigation knows the current state. Findings lists only when something is actually wrong.
 
 When several things belong at the end of a reply, use this order:
-1. Token-spend line and commit blocks
+1. Commit blocks
 2. Callout
 3. `Prompt tip:`
 4. CVE status line, always last
@@ -50,9 +50,9 @@ When there is a decision to make: state the situation in a sentence or two with 
 - **Never run `git add`, `git commit`, or `git push` yourself, and never output a `git push` command.** Staging is the user's review step. Pushing is their deliberate step.
 - **Whenever a task requires a git commit, always provide a suggested commit message.**
 - **When a task is finished, end with the commit commands in two code blocks.** Output git commands only then or when the user asks, never every turn of an iterative session. The user runs several agents at once, and the file list shows exactly what this work touched.
-  - Right above the blocks, run `python3 ~/.claude/scripts/token-spend.py` and paste its line. Run it once per handoff.
   - Block 1: `cd <repo absolute path> && git add <files>`, so it pastes from anywhere.
   - Block 2: the full `git commit -m "<message>"` command with a suggested message, ready to paste.
+  - Run `python3 ~/.claude/scripts/token-spend.py` once per handoff and append its output to the Block 2 command. It adds cost, model and time trailers that an exporter reads.
   - List every file **explicitly**. Never `git add .`, `git add -A`, or a bare directory.
   - Group related files onto one `git add` line.
   - One `git add` + one commit per repository, each under its own heading when more than one repo changed.
