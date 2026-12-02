@@ -60,6 +60,19 @@ The first Cmd+H asks to let VS Code control System Events. Allow it.
 
 The prompt shows your git branch and kube cluster. This repo is public, so keep work cluster names out of `terminal/starship.toml`.
 
+## Claude Code setup
+
+`claude/` holds the global Claude Code instructions, settings and the token-spend script. Old files are kept as `.bak`.
+
+```bash
+cd ~/Developer/dotfiles
+mkdir -p ~/.claude/scripts
+for f in CLAUDE.md settings.json scripts/token-spend.py; do
+  [ -f ~/.claude/$f ] && mv ~/.claude/$f ~/.claude/$f.bak
+  cp claude/$f ~/.claude/$f
+done
+```
+
 ## Updating dotfiles
 Use the `justfile` to sync current machine versions:
 
@@ -74,6 +87,7 @@ just update-vimrc
 just update-zprofile
 just update-gitconfig
 just update-vscode
+just update-claude
 ```
 
 These commands copy files locally but don't commit them - review the changes and commit manually when ready.

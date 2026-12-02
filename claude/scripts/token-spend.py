@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Print this session's token spend since the last run, subagents included."""
+import json
+import os
+import sys
+from pathlib import Path
+
+HOME = Path.home() / ".claude"
+
+# USD per million tokens at API list prices: input, output, cache read.
+# Unknown models price as Opus.
+PRICES = {
+    "claude-fable-5-2": (8.00, 40.00, 0.20),
+    "claude-fable-5-1": (10.00, 50.00, 1.00),
+    "claude-opus-5-5": (4.00, 20.00, 0.20),
+    "claude-sonnet-5-5": (2.00, 10.00, 0.10),
+    "claude-sonnet-5": (2.00, 10.00, 0.20),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01),
+}
+
+
+def cost(model, u):
+    inp, out, read = PRICES.get(model, PRICES["claude-opus-5-5"])
+    writes = u.get("cache_creation") or {}
+    return (
+        u.get("input_tokens", 0) * inp
+        + u.get("output_tokens", 0) * out
+        + u.get("cache_read_input_tokens", 0) * read
+        + writes.get("ephemeral_5m_input_tokens", 0) * inp * 1.25
+        + writes.get("ephemeral_1h_input_tokens", 0) * inp * 2
+    ) / 1e6
+
+
+session = os.environ.get("CLAUDE_CODE_SESSION_ID") or sys.exit("CLAUDE_CODE_SESSION_ID is not set")
+marker = HOME / "token-spend" / session
+
+# The marker holds counted message ids, not a time.
+# Transcript lines land late and out of order across files, so a time cut-off misses or repeats replies.
+counted = set(marker.read_text().split()) if marker.exists() else set()
+
+replies = {}
+for main in (HOME / "projects").glob(f"*/{session}.jsonl"):
+    # rglob reaches workflow agents in subagents/workflows/*/.
+    for path in [main, *main.with_suffix("").rglob("subagents/**/*.jsonl")]:
+        for line in path.open():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue  # Claude Code may be mid-write on the last line
+            msg = row.get("message")
+            if isinstance(msg, dict) and msg.get("usage") and msg.get("id") not in counted:
+                replies[msg["id"]] = (msg.get("model", ""), msg["usage"])
+
+tokens = sum(u.get("input_tokens", 0) + u.get("output_tokens", 0) + u.get("cache_read_input_tokens", 0)
+             + u.get("cache_creation_input_tokens", 0) for _, u in replies.values())
+dollars = sum(cost(m, u) for m, u in replies.values())
+
+marker.parent.mkdir(exist_ok=True)
+marker.write_text("\n".join(counted | replies.keys()))
+print(f"Spend: {tokens / 1e6:.1f}M tokens, ${dollars:.2f} at API prices")

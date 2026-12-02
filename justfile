@@ -9,6 +9,7 @@ update-all:
     just update-zshrc
     just update-gitconfig
     just update-vscode
+    just update-claude
 
 # Copy .aliases
 update-aliases:
@@ -40,3 +41,13 @@ update-gitconfig:
 update-vscode:
     cp ~/Library/Application\ Support/Code/User/keybindings.json ~/Library/Application\ Support/Code/User/tasks.json vscode/
     @echo "✓ vscode updated"
+
+# Copy Claude Code settings, instructions and token-spend script
+# Fails on a secret, or on a word from ~/.dotfiles-deny (work words kept outside this public repo)
+update-claude:
+    mkdir -p claude/scripts
+    cp ~/.claude/CLAUDE.md ~/.claude/settings.json claude/
+    cp ~/.claude/scripts/token-spend.py claude/scripts/
+    gitleaks dir claude/ --no-banner --redact
+    @if [ -f ~/.dotfiles-deny ] && grep -rniFf ~/.dotfiles-deny claude/; then echo "✗ work words found, edit ~/.claude first"; exit 1; fi
+    @echo "✓ claude updated"

@@ -1,0 +1,12 @@
+{
+  "attribution": false,
+  "model": "opus",
+  "enabledPlugins": {
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "outputStyle": "Concise",
+  "effortLevel": "medium",
+  "theme": "light-ansi",
+  "switchModelsOnFlag": false,
+  "remoteControlAtStartup": false
+}
