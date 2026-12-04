@@ -66,11 +66,14 @@ top = by_model.most_common(1)[0][0] if by_model else "none"
 family, *version = top.removeprefix("claude-").split("-")
 model = f"{family.title()} {'.'.join(version)}".strip()
 
-# Wall clock from the first reply since the last handoff, so it includes the user's reading time.
-start = min((ts for _, _, ts in replies.values()), default=None)
-minutes = 0
-if start:
-    minutes = int((datetime.now(timezone.utc) - datetime.fromisoformat(start)).total_seconds() // 60)
+# Sum of gaps between replies.
+# A gap up to 15 minutes is reading time and counts.
+# A longer gap means the user walked away and counts as zero.
+times = sorted(datetime.fromisoformat(ts) for _, _, ts in replies.values())
+times.append(datetime.now(timezone.utc))
+gaps = [(b - a).total_seconds() for a, b in zip(times, times[1:])]
+seconds = sum(g for g in gaps if g <= 15 * 60)
+minutes = int(seconds // 60) if len(times) > 1 else 0
 spent = f"{minutes // 60}h{minutes % 60}m" if minutes >= 60 else f"{minutes}m"
 
 marker.parent.mkdir(exist_ok=True)
