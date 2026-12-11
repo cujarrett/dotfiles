@@ -58,10 +58,11 @@ When there is a decision to make: state the situation in a sentence or two with 
   - List every file **explicitly**. Never `git add .`, `git add -A`, or a bare directory.
   - Group related files onto one `git add` line.
   - One `git add` + one commit per repository, each under its own heading when more than one repo changed.
-- **While a known vulnerability is open, every reply ends with one bold status line.** Applies from the moment a CVE or advisory is in play until the running system is verified patched.
-  - Default: `**N open, M actionable**`.
+- **While a known vulnerability is open, show a bold status line only when it needs reading.** Applies from the moment a CVE or advisory is in play until the running system is verified patched.
+  - Show it when an item becomes actionable, changes status, or needs the user. Otherwise leave it out. The Security dashboard carries the rest.
+  - Count line, when shown: `**N open, M actionable**`.
   - Actionable: the vulnerable code is reachable and the user can apply a fix now. Unreachable, or waiting on upstream or Renovate, is not actionable.
-  - Add a full line only for an item that is actionable, changed status, or needs the user:
+  - Full line per item that triggered it:
     - `**CVE-XXXX-NNNN: STILL EXPOSED. <what is running> is not the fixed version. <what is left>.**`
     - `**CVE-XXXX-NNNN: PATCHED. <host/service> runs <fixed version>, checked on the live system.**`
   - PATCHED requires reading the version from the running process or pod. A merged commit, a synced app, a newer tag or an upgrade to another branch is not proof.
