@@ -30,6 +30,9 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR="code -w"
 export VISUAL="$EDITOR"
 
+# Homelab 1 (the Pis) and Homelab 2 (workloads-prod-a), so either context works.
+export KUBECONFIG=~/.kube/config:~/.talos/workloads-prod-a/kubeconfig
+
 # Starship prompt. Keep this last.
 export STARSHIP_CONFIG="$HOME/Developer/dotfiles/terminal/starship.toml"
 command -v starship >/dev/null && eval "$(starship init zsh)"
