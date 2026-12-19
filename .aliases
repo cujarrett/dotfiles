@@ -30,6 +30,10 @@ alias homelabcert='k get secret local-lab-ca-secret -n cert-manager -o jsonpath=
 #   5. open file - opens the local copy in Preview
 alias kioskscreenshot='ssh pi@192.168.10.100 "rm -f /tmp/kiosk*.png && DISPLAY=:0 scrot /tmp/kiosk.png" && scp pi@192.168.10.100:/tmp/kiosk.png /tmp/kiosk.png && open /tmp/kiosk.png'
 
+# Screenshots the Homelab 2.0 rack display on node 1 and opens it.
+# grim runs as the kiosk user, because only that user's Wayland session can be captured.
+alias kiosk2screenshot='ssh root@node-1 "runuser -u kiosk -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 grim -" > /tmp/kiosk2.png && open /tmp/kiosk2.png'
+
 # Reports WordPress version drift across every homelab site — running vs pinned
 # vs latest image vs latest release. Reads the pinned variant straight out of the
 # composition, so it never needs updating when the PHP pin moves.
@@ -75,3 +79,31 @@ devcheck() {
 }
 
 alias cleanraws="clean-up-raws.sh"
+
+# Marks GitHub notifications Done for pull requests that are no longer open.
+# Closed counts too, since Renovate closes the PRs it supersedes.
+# Open PRs keep their notification.
+ghclean() {
+  # Without this, gh opens less on every call and waits for q.
+  local -x GH_PAGER=cat
+  local id url title pr state cleared=0 kept=0
+  printf '\e[2mghclean: checking PR notifications...\e[0m\n'
+  while IFS=$'\t' read -r id url title; do
+    pr=${url#https://api.github.com/repos/cujarrett/}
+    pr=${pr/\/pulls\//#}
+    # </dev/null stops gh from reading the loop's input.
+    state=$(gh api "$url" -q .state </dev/null) || continue
+    if [ "$state" = "closed" ]; then
+      gh api -X DELETE "notifications/threads/$id" </dev/null || continue
+      printf '  \e[32m✓\e[0m %-32s \e[2m%s\e[0m\n' "$pr" "$title"
+      cleared=$((cleared + 1))
+    else
+      printf '  \e[33m●\e[0m %-32s %s \e[2m(open)\e[0m\n' "$pr" "$title"
+      kept=$((kept + 1))
+    fi
+  done < <(gh api notifications --paginate -q '.[] | select(.subject.type=="PullRequest") | [.id, .subject.url, .subject.title] | @tsv')
+  printf '\e[1mghclean:\e[0m \e[32m%d done\e[0m, \e[33m%d still open\e[0m\n' "$cleared" "$kept"
+}
+
+# Argo CD core mode talks to Kubernetes directly, so no login is needed.
+alias argocd='argocd --core --kube-context argocd'
