@@ -110,5 +110,5 @@ ghclean() {
 }
 
 # Argo CD core mode talks to Kubernetes directly, so no login is needed.
-alias argocd='argocd --core --kube-context argocd'
+alias argocd='argocd --core --kube-context argocd-prod-a'
 alias argocd2='command argocd --core --kube-context argocd-prod-a'
