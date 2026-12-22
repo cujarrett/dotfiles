@@ -30,8 +30,9 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR="code -w"
 export VISUAL="$EDITOR"
 
-# Homelab 1 (the Pis) and Homelab 2 (workloads-prod-a), so either context works.
+# workloads-prod-a's kubeconfig and talosconfig. Parameter Store keeps a copy under /talos/workloads-prod-a/.
 export KUBECONFIG=~/.kube/config:~/.talos/workloads-prod-a/kubeconfig
+export TALOSCONFIG=~/.talos/workloads-prod-a/talosconfig
 
 # Starship prompt. Keep this last.
 export STARSHIP_CONFIG="$HOME/Developer/dotfiles/terminal/starship.toml"
