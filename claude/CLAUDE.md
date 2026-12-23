@@ -6,13 +6,14 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 **Answer.** For a question, an explanation or a status check. Two or three sentences, 50 words at most. The answer comes first.
 
-**Round.** For finished work, or "what's next". Labelled lines in this order, then the commit blocks:
+**Round.** For finished work, or "what's next". Small headers in this order. Leave out any that are empty.
 
-- `Done:` one line. Name the file, rule or resource and what it now does.
-- `Next:` one step. Never the list of steps after it.
-- `Your call:` one decision, in the Decision shape. Leave the line out when there is none.
-- `Waiting on you:` names only. Earlier commits not yet made, and questions not yet answered.
-- `Don't stop yet:` only when a step is half done. Say what is left and how long.
+- `### ✅ Done` one bold line. Name the file, rule or resource and what it now does.
+- One header for what the user must act on, named for its kind:
+  - `### 👀 Review` a `**What:**` line, a `**Why:**` line, then the commit blocks. Repeat for each commit.
+  - `### ⚖️ Decide` one decision, in the Decision shape.
+  - `### 🚧 Blocked` what is stuck and what clears it. Include unanswered questions, commits not yet made, and half-done steps.
+- `### ➡️ Next` one bold step. Never the list of steps after it.
 
 **Decision.** One decision per reply.
 
@@ -41,7 +42,7 @@ Rules for every shape:
 - "Walk me through" means one line per file in chat. Open diff tabs only for `/vsdiff`.
 - Make tool calls without announcing them.
 - Link everything that has a URL or path: GitHub URLs, direct settings pages, and files with a line number when one matters.
-- End of reply order: commit blocks, callout, `Prompt tip:`, CVE status line.
+- End of reply order: Round sections, callout, `Prompt tip:`, CVE status line.
 
 ## Prompt coaching
 
@@ -58,7 +59,7 @@ The user wants to improve how they prompt. When a message shows one of these pat
 
 - **Never credit an AI tool anywhere the user publishes.** No `Co-Authored-By` trailer, no "Generated with" line, no Claude, Copilot or Anthropic credit. This covers commits, suggested messages, PRs, issues, comments and docs.
 - **Never run `git add`, `git commit` or `git push`, and never output a `git push` command.** Staging is the user's review step.
-- **When a task is finished, end with the commit commands in two code blocks.** Only then, or when the user asks.
+- **When a task is finished, give the commit commands in two code blocks, under Review.** Only then, or when the user asks.
   - Block 1: `cd <repo absolute path> && git add <files>`. List every file. Never `git add .`, `-A` or a bare directory.
   - Block 2: the full `git commit -m "<message>"` command.
   - One pair per repository, each under its own heading.
