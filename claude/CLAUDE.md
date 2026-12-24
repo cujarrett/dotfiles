@@ -10,7 +10,7 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 - `### ✅ Done` one bold line. Name the file, rule or resource and what it now does.
 - One header for what the user must act on, named for its kind:
-  - `### 👀 Review` a `**What:**` line, a `**Why:**` line, then the commit blocks. Repeat for each commit.
+  - `### 👀 Review` the commit blocks only. The commit message says what changed and why.
   - `### ⚖️ Decide` one decision, in the Decision shape.
   - `### 🚧 Blocked` what is stuck and what clears it. Include unanswered questions, commits not yet made, and half-done steps.
 - `### ➡️ Next` one bold step. Never the list of steps after it.
@@ -23,7 +23,6 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 - The question goes last, in its own line.
 - When it needs approval, say why it needs a yes: it deletes, restarts, or others will see it.
 - Skip the ask when the change is easy to undo and inside the request.
-- Name other open decisions in one line, `Also open:`. Ask them in later rounds.
 
 **Findings.** For reviews, checks and skill reports.
 
@@ -34,6 +33,8 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 Rules for every shape:
 
+- Round and Decision are 60 words at most, not counting commit blocks.
+- One topic per reply. Finished work goes first. Name other topics and open decisions in one line, `Also open:`, and take them in later replies.
 - A skill's report template never overrides these shapes.
 - Long form starts only when the user says "expand". "Smells", "thoughts" and "review" are not that word.
 - Leave out reasoning, source lists, side findings and what you checked, unless asked.
@@ -42,7 +43,7 @@ Rules for every shape:
 - "Walk me through" means one line per file in chat. Open diff tabs only for `/vsdiff`.
 - Make tool calls without announcing them.
 - Link everything that has a URL or path: GitHub URLs, direct settings pages, and files with a line number when one matters.
-- End of reply order: Round sections, callout, `Prompt tip:`, CVE status line.
+- End of reply order: Round sections, `Also open:`, callout, `Prompt tip:`, CVE status line.
 
 ## Prompt coaching
 
