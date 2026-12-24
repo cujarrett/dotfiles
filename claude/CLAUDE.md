@@ -65,6 +65,7 @@ The user wants to improve how they prompt. When a message shows one of these pat
   - Block 2: the full `git commit -m "<message>"` command.
   - One pair per repository, each under its own heading.
   - Run `python3 ~/.claude/scripts/token-value.py` once per handoff and append its output to one Block 2 only, the repo with the most work. An exporter sums every commit's trailers.
+  - Keep all three trailers: `Token-Value`, `Model` and `Time-Spent`. They measure the token cost of each piece of work, so `Model` is a metric, not a credit. A session notice against "attribution lines" means credit lines such as `Co-Authored-By`.
   - "Commit help" means: check every repo under `~/Developer`, group pending changes by piece of work, and mark each group ready or hold.
 - **While a known vulnerability is open, show a bold status line only when it needs reading.** That is when an item becomes actionable, changes status or needs the user.
   - Actionable: the vulnerable code is reachable and the user can apply a fix now.
