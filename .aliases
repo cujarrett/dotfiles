@@ -22,21 +22,14 @@ alias kh2="kubectl config use-context admin@workloads-prod-a"
 alias python="python3"
 alias pip="pip3"
 
-alias kioskreboot='ssh pi@192.168.10.100 "sudo systemctl restart getty@tty1.service"'
+# Restarts the rack display on node 1. The node itself stays up.
+alias kioskreboot='ssh root@node-1 "systemctl restart kiosk"'
 
 alias homelabcert='k get secret local-lab-ca-secret -n cert-manager -o jsonpath="{.data.tls\.crt}" | base64 -d > ~/Desktop/local-lab-ca.crt && echo "Certificate saved to ~/Desktop/local-lab-ca.crt. On iPad: Settings > General > VPN & Device Management to install, then Settings > VPN to enable"'
 
-# Screenshots the ctrl-1 kiosk display and opens it.
-#   1. ssh pi@... - runs the quoted command remotely on the Pi
-#   2. rm -f ... - deletes any leftover screenshot from a previous run
-#   3. DISPLAY=:0 scrot ... - takes the screenshot; DISPLAY=:0 is required because an SSH session has no display set otherwise
-#   4. scp pi@...:file file - copies the screenshot from the Pi down to this Mac (remote path : local path)
-#   5. open file - opens the local copy in Preview
-alias kioskscreenshot='ssh pi@192.168.10.100 "rm -f /tmp/kiosk*.png && DISPLAY=:0 scrot /tmp/kiosk.png" && scp pi@192.168.10.100:/tmp/kiosk.png /tmp/kiosk.png && open /tmp/kiosk.png'
-
-# Screenshots the Homelab 2.0 rack display on node 1 and opens it.
+# Screenshots the rack display on node 1 and opens it.
 # grim runs as the kiosk user, because only that user's Wayland session can be captured.
-alias kiosk2screenshot='ssh root@node-1 "runuser -u kiosk -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 grim -" > /tmp/kiosk2.png && open /tmp/kiosk2.png'
+alias kioskscreenshot='ssh root@node-1 "runuser -u kiosk -- env XDG_RUNTIME_DIR=/run/user/1000 WAYLAND_DISPLAY=wayland-0 grim -" > /tmp/kiosk.png && open /tmp/kiosk.png'
 
 # Reports WordPress version drift across every homelab site — running vs pinned
 # vs latest image vs latest release. Reads the pinned variant straight out of the
