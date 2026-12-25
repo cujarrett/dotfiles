@@ -15,10 +15,6 @@ function vsdiff {
 
 alias k="kubectl"
 
-# Switch kubectl between Homelab 1 (the Pis) and Homelab 2 (workloads-prod-a).
-alias kh1="kubectl config use-context default"
-alias kh2="kubectl config use-context admin@workloads-prod-a"
-
 alias python="python3"
 alias pip="pip3"
 
