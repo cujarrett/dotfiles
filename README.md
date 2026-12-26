@@ -43,6 +43,14 @@ echo "config-file = $HOME/Developer/dotfiles/terminal/ghostty.conf" > ~/.config/
 
 For VS Code in the same colors, install the [Between Stars](https://github.com/cujarrett/between-stars) theme.
 
+## Cluster swap
+
+[kubectx](https://github.com/ahmetb/kubectx) swaps clusters. `kubectx prod-a` points every open terminal at that cluster. `kubectx` alone lists them.
+
+```bash
+brew install kubectx
+```
+
 ## VS Code setup
 
 `vscode/` holds user keybindings and tasks. Cmd+H runs a task that hides VS Code. The Claude panel otherwise swallows Cmd+H. Old files are kept as `.bak`.

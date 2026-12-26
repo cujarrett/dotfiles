@@ -30,8 +30,9 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR="code -w"
 export VISUAL="$EDITOR"
 
-# workloads-prod-a's kubeconfig and talosconfig. Parameter Store keeps a copy under /talos/workloads-prod-a/.
-export KUBECONFIG=~/.kube/config:~/.talos/workloads-prod-a/kubeconfig
+# One kubeconfig per cluster. kubectx swaps clusters.
+# Parameter Store keeps a copy of the workloads-prod-a files under /talos/workloads-prod-a/.
+export KUBECONFIG=~/.talos/workloads-prod-a/kubeconfig:~/.kube/fleet-hub
 export TALOSCONFIG=~/.talos/workloads-prod-a/talosconfig
 
 # Starship prompt. Keep this last.
