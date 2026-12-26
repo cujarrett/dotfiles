@@ -10,7 +10,10 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 - `### ✅ Done` one bold line. Name the file, rule or resource and what it now does.
 - One header for what the user must act on, named for its kind:
-  - `### 👀 Review` the commit blocks only. The commit message says what changed and why.
+  - `### 👀 Review` the files, then the commit blocks.
+    - Files: a numbered list in the order to read them, each a link and one sentence on its change. Put the file everything else depends on first.
+    - Point out the one file to look at hardest, if there is one.
+    - Skip the list for a one-file change. The commit message says what changed and why.
   - `### ⚖️ Decide` one decision, in the Decision shape.
   - `### 🚧 Blocked` what is stuck and what clears it. Include unanswered questions, commits not yet made, and half-done steps.
 - `### ➡️ Next` one bold step. Never the list of steps after it.
@@ -33,7 +36,7 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 Rules for every shape:
 
-- Round and Decision are 60 words at most, not counting commit blocks.
+- Round and Decision are 60 words at most, not counting the file list and commit blocks.
 - One topic per reply. Finished work goes first. Name other topics and open decisions in one line, `Also open:`, and take them in later replies.
 - A skill's report template never overrides these shapes.
 - Long form starts only when the user says "expand". "Smells", "thoughts" and "review" are not that word.
