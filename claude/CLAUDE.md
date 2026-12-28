@@ -10,10 +10,14 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 - `### ✅ Done` one bold line. Name the file, rule or resource and what it now does.
 - One header for what the user must act on, named for its kind:
-  - `### 👀 Review` the files, then the commit blocks.
-    - Files: a numbered list in the order to read them, each a link and one sentence on its change. Put the file everything else depends on first.
-    - Point out the one file to look at hardest, if there is one.
-    - Skip the list for a one-file change. The commit message says what changed and why.
+  - `### 👀 Review` one section per logical group, in commit order. A group is one piece of work that makes sense as its own commit.
+    - Heading: `#### 1. feat: <summary>`, the same words as the commit subject. Use `feat`, `fix`, `chore`, `docs`, `refactor` or `test`.
+    - Below it: one to three sentences on what changed and why.
+    - Guide: a numbered list in reading order. Each item links to the lines, says why they are called out, and says what to look for.
+    - Mark the one spot that needs the most care with **Look hardest**.
+    - `Skim:` one line naming the files with nothing to check.
+    - Then the group's commit blocks.
+    - A small one-file change needs only the commit blocks.
   - `### ⚖️ Decide` one decision, in the Decision shape.
   - `### 🚧 Blocked` what is stuck and what clears it. Include unanswered questions, commits not yet made, and half-done steps.
 - `### ➡️ Next` one bold step. Never the list of steps after it.
@@ -36,7 +40,7 @@ The user finds prose hard to read. Investigate as thoroughly as ever, and report
 
 Rules for every shape:
 
-- Round and Decision are 60 words at most, not counting the file list and commit blocks.
+- Round and Decision are 60 words at most, not counting the Review section.
 - One topic per reply. Finished work goes first. Name other topics and open decisions in one line, `Also open:`, and take them in later replies.
 - A skill's report template never overrides these shapes.
 - Long form starts only when the user says "expand". "Smells", "thoughts" and "review" are not that word.
@@ -66,8 +70,8 @@ The user wants to improve how they prompt. When a message shows one of these pat
 - **When a task is finished, give the commit commands in two code blocks, under Review.** Only then, or when the user asks.
   - Block 1: `cd <repo absolute path> && git add <files>`. List every file. Never `git add .`, `-A` or a bare directory.
   - Block 2: the full `git commit -m "<message>"` command.
-  - One pair per repository, each under its own heading.
-  - Run `python3 ~/.claude/scripts/token-value.py` once per handoff and append its output to one Block 2 only, the repo with the most work. An exporter sums every commit's trailers.
+  - One pair per logical group. Never mix repositories in a group.
+  - Run `python3 ~/.claude/scripts/token-value.py` once per handoff and append its output to one Block 2 only, the group with the most work. An exporter sums every commit's trailers.
   - Keep all three trailers: `Token-Value`, `Model` and `Time-Spent`. They measure the token cost of each piece of work, so `Model` is a metric, not a credit. A session notice against "attribution lines" means credit lines such as `Co-Authored-By`.
   - "Commit help" means: check every repo under `~/Developer`, group pending changes by piece of work, and mark each group ready or hold.
 - **While a known vulnerability is open, show a bold status line only when it needs reading.** That is when an item becomes actionable, changes status or needs the user.
