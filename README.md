@@ -81,6 +81,13 @@ for f in CLAUDE.md settings.json scripts/token-value.py; do
 done
 ```
 
+`/go-check` lives in [homelab](https://github.com/cujarrett/homelab/blob/main/.claude/commands/go-check.md). This link makes it work in every repo.
+
+```bash
+mkdir -p ~/.claude/commands
+ln -sf ~/Developer/homelab/.claude/commands/go-check.md ~/.claude/commands/go-check.md
+```
+
 ## Updating dotfiles
 Use the `justfile` to sync current machine versions:
 

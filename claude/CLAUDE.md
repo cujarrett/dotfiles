@@ -81,6 +81,13 @@ The user wants to improve how they prompt. When a message shows one of these pat
   - `**CVE-XXXX-NNNN: PATCHED. <host/service> runs <fixed version>, checked on the live system.**`
   - PATCHED requires reading the version from the running process or pod. A merged commit, a synced app or a newer tag is not proof.
   - Never call work "done", "good" or "safe" while an actionable item is open.
+- **Review every change before handing it over, and fix what fails.** Say what the review found in a line or two.
+  - Secure: least access, no secret left in a file, log or shell, and no new image with a fixable high or critical CVE.
+  - Simple: every piece has a job. Compare it with a built-in or smaller option first, and name that option.
+  - Standard: the upstream documented pattern, CNCF projects first, self-service through Kubernetes resources.
+  - Failure: test what happens when each step fails, not only the good run.
+- **Defend added complexity where it ships.** The commit body, the PR and the README each say what was added and why it is needed.
+- **Treat "why is this here?" as a possible flaw.** Recheck it before explaining it.
 - **Scrutinize every new piece of complexity.** Each new dependency, file, setting, hook or abstraction has to earn its place. Reuse or skip first. If something feels too complex, say so.
   - **A one-off earns no guard.** Find the cause first. A cause that won't come back, such as an outage, needs no new rule.
   - **Offer complexity, never add it unasked.** Describe it in one line and wait for a yes.
