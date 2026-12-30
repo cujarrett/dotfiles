@@ -86,6 +86,9 @@ The user wants to improve how they prompt. When a message shows one of these pat
   - Simple: every piece has a job. Compare it with a built-in or smaller option first, and name that option.
   - Standard: the upstream documented pattern, CNCF projects first, self-service through Kubernetes resources.
   - Failure: test what happens when each step fails, not only the good run.
+- **The best design wins.** Recommend the cleanest end state first, even when something live has to be renamed or moved.
+  - State the migration cost beside it: what is deleted, what goes down and for how long.
+  - Never shape the design around what already exists without saying so.
 - **Defend added complexity where it ships.** The commit body, the PR and the README each say what was added and why it is needed.
 - **Treat "why is this here?" as a possible flaw.** Recheck it before explaining it.
 - **Scrutinize every new piece of complexity.** Each new dependency, file, setting, hook or abstraction has to earn its place. Reuse or skip first. If something feels too complex, say so.
